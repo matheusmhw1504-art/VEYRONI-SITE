@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
 <title>Escolinha Bola Rolando | Modelo Veyroni</title>
 <meta name="description" content="Escolinha de futebol para crianças e adolescentes de 3 a 17 anos. Turmas por ano de nascimento, treinos de manhã e à tarde e aula experimental grátis.">
 <meta name="theme-color" content="#1F4E8C">
@@ -1495,8 +1496,7 @@ dados.aggregateRating = { "@type": "AggregateRating", "ratingValue": CONFIG.aval
 }
 var s = document.createElement("script");
 s.type = "application/ld+json";
-s.textContent = JSON.stringify(dados);
-document.head.appendChild(s);
+/* schema desligado: site modelo com dados fictícios (noindex) */
 }
 /* ---------- início ---------- */
 function iniciar() {
@@ -1527,5 +1527,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 else iniciar();
 })();
 </script>
+
+<div class="veyroni-aviso-modelo" style="all:initial;display:block;box-sizing:border-box;width:100%;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#111;color:#cfc8bd;font:500 13px/1.5 system-ui,-apple-system,sans-serif;text-align:center;position:relative;z-index:1">Site modelo criado pela <a href="https://veyronico.vercel.app/" style="color:inherit;text-decoration:underline">Veyroni</a> · estabelecimento fictício: nomes, endereços e registros são ilustrativos</div>
 </body>
 </html>

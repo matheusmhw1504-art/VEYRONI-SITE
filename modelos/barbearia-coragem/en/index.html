@@ -30,6 +30,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
 <title>Barbearia Coragem - Appointment-only barbershop on Park Ave, Rochester, NY</title>
 <meta name="description" content="Appointment-only barbershop on Park Avenue in Rochester, NY. Fades, tapers, beard trims and hot towel shaves with four barbers, four styles. Book from your phone in under a minute.">
 <link rel="alternate" hreflang="en" href="/en/">
@@ -48,50 +49,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500;600&display=swap">
 
 <!-- Structured data. aggregateRating is left OUT on purpose: add it only with a real Google rating -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BarberShop",
-  "name": "Barbearia Coragem",
-  "description": "Neighborhood barbershop, appointment only, on Park Avenue in Rochester, NY. Fades, tapers, beard trims, hot towel shaves and a monthly membership club.",
-  "url": "https://www.barbeariacoragem.com/en/",
-  "image": "https://www.barbeariacoragem.com/og-coragem.jpg",
-  "telephone": "+1-585-555-0118",
-  "email": "hello@barbeariacoragem.com",
-  "priceRange": "$10 – $55",
-  "currenciesAccepted": "USD",
-  "paymentAccepted": "Cash, Credit card, Debit card, Apple Pay, Google Pay",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "412 Park Avenue",
-    "addressLocality": "Rochester",
-    "addressRegion": "NY",
-    "postalCode": "14607",
-    "addressCountry": "US"
-  },
-  "areaServed": "Park Avenue, Rochester, NY",
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-    "opens": "09:00",
-    "closes": "20:00"
-  }],
-  "sameAs": ["https://www.instagram.com/barbeariacoragem"],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Services",
-    "itemListElement": [
-      {"@type": "Offer", "price": "35.00", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Haircut, fade or taper"}},
-      {"@type": "Offer", "price": "25.00", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Beard trim & hot towel"}},
-      {"@type": "Offer", "price": "55.00", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Haircut + beard"}},
-      {"@type": "Offer", "price": "15.00", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Lineup & neck cleanup"}},
-      {"@type": "Offer", "price": "40.00", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Hot towel shave"}},
-      {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Eyebrow cleanup"}},
-      {"@type": "Offer", "price": "25.00", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Kids' cut"}}
-    ]
-  }
-}
-</script>
 
 <style>
 :root {
@@ -1335,5 +1292,7 @@ iniciarEventos();
 iniciarMenu();
 $$('[data-ano]').forEach(el => { el.textContent = new Date().getFullYear(); });
 </script>
+
+<div class="veyroni-aviso-modelo" style="all:initial;display:block;box-sizing:border-box;width:100%;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#111;color:#cfc8bd;font:500 13px/1.5 system-ui,-apple-system,sans-serif;text-align:center;position:relative;z-index:1">Sample site by <a href="https://veyronico.vercel.app/en/" style="color:inherit;text-decoration:underline">Veyroni</a> · fictional business: names, addresses and registration numbers are illustrative</div>
 </body>
 </html>

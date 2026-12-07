@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
 <title>Escolinha Bola Rolando | Youth Soccer in Columbus, OH | Veyroni Sample</title>
 <meta name="description" content="Youth soccer school in Columbus, OH for kids and teens ages 3 to 17. Birth-year age groups (U4–U18), after-school practices and a free trial practice.">
 <meta name="theme-color" content="#1F4E8C">
@@ -1501,8 +1502,7 @@ dados.aggregateRating = { "@type": "AggregateRating", "ratingValue": CONFIG.aval
 }
 var s = document.createElement("script");
 s.type = "application/ld+json";
-s.textContent = JSON.stringify(dados);
-document.head.appendChild(s);
+/* schema desligado: site modelo com dados fictícios (noindex) */
 }
 /* ---------- init ---------- */
 function iniciar() {
@@ -1533,5 +1533,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 else iniciar();
 })();
 </script>
+
+<div class="veyroni-aviso-modelo" style="all:initial;display:block;box-sizing:border-box;width:100%;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#111;color:#cfc8bd;font:500 13px/1.5 system-ui,-apple-system,sans-serif;text-align:center;position:relative;z-index:1">Sample site by <a href="https://veyronico.vercel.app/en/" style="color:inherit;text-decoration:underline">Veyroni</a> · fictional business: names, addresses and registration numbers are illustrative</div>
 </body>
 </html>

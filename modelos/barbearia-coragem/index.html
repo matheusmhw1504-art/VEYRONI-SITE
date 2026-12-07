@@ -33,6 +33,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
 <title>Barbearia Coragem - Barbearia com hora marcada no Gonzaga, Santos</title>
 <meta name="description" content="Barbearia com hora marcada no Gonzaga, em Santos. Corte, barba e pigmentação com quatro barbeiros de estilos diferentes. Agende pelo celular em menos de um minuto.">
 <link rel="canonical" href="https://www.barbeariacoragem.com.br/">
@@ -52,48 +53,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500;600&display=swap">
 
 <!-- Dados estruturados. aggregateRating fica FORA de propósito: só entra com nota real do Google -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HairSalon",
-  "name": "Barbearia Coragem",
-  "description": "Barbearia de bairro com hora marcada no Gonzaga, Santos. Corte, barba, pigmentação e clube de assinatura mensal.",
-  "url": "https://www.barbeariacoragem.com.br/",
-  "image": "https://www.barbeariacoragem.com.br/og-coragem.jpg",
-  "telephone": "+55-13-90000-0000",
-  "priceRange": "R$ 20 a R$ 80",
-  "paymentAccepted": "Dinheiro, Cartão de crédito, Cartão de débito, Pix",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Rua [a definir], 000",
-    "addressLocality": "Santos",
-    "addressRegion": "SP",
-    "postalCode": "11060-000",
-    "addressCountry": "BR"
-  },
-  "areaServed": "Gonzaga, Santos - SP",
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-    "opens": "09:00",
-    "closes": "20:00"
-  }],
-  "sameAs": ["https://www.instagram.com/barbeariacoragem"],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Serviços",
-    "itemListElement": [
-      {"@type": "Offer", "price": "50.00", "priceCurrency": "BRL", "itemOffered": {"@type": "Service", "name": "Corte"}},
-      {"@type": "Offer", "price": "40.00", "priceCurrency": "BRL", "itemOffered": {"@type": "Service", "name": "Barba"}},
-      {"@type": "Offer", "price": "80.00", "priceCurrency": "BRL", "itemOffered": {"@type": "Service", "name": "Corte + barba"}},
-      {"@type": "Offer", "price": "25.00", "priceCurrency": "BRL", "itemOffered": {"@type": "Service", "name": "Acabamento"}},
-      {"@type": "Offer", "price": "35.00", "priceCurrency": "BRL", "itemOffered": {"@type": "Service", "name": "Pigmentação"}},
-      {"@type": "Offer", "price": "20.00", "priceCurrency": "BRL", "itemOffered": {"@type": "Service", "name": "Sobrancelha"}},
-      {"@type": "Offer", "price": "40.00", "priceCurrency": "BRL", "itemOffered": {"@type": "Service", "name": "Corte infantil"}}
-    ]
-  }
-}
-</script>
 
 <style>
 /* ============================================================
@@ -1432,5 +1391,7 @@ iniciarEventos();
 iniciarMenu();
 $$('[data-ano]').forEach(el => { el.textContent = new Date().getFullYear(); });
 </script>
+
+<div class="veyroni-aviso-modelo" style="all:initial;display:block;box-sizing:border-box;width:100%;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#111;color:#cfc8bd;font:500 13px/1.5 system-ui,-apple-system,sans-serif;text-align:center;position:relative;z-index:1">Site modelo criado pela <a href="https://veyronico.vercel.app/" style="color:inherit;text-decoration:underline">Veyroni</a> · estabelecimento fictício: nomes, endereços e registros são ilustrativos</div>
 </body>
 </html>
