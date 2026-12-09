@@ -3,28 +3,28 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://veyronico.vercel.app/</loc>
+    <loc>https://veyroni.com.br/</loc>
     <lastmod>2026-12-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://veyronico.vercel.app/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://veyronico.vercel.app/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://veyronico.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://veyroni.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://veyroni.com.br/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://veyroni.com.br/"/>
     <image:image>
-      <image:loc>https://veyronico.vercel.app/og-image.png</image:loc>
+      <image:loc>https://veyroni.com.br/og-image.png</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://veyronico.vercel.app/en/</loc>
+    <loc>https://veyroni.com.br/en/</loc>
     <lastmod>2026-12-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://veyronico.vercel.app/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://veyronico.vercel.app/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://veyronico.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://veyroni.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://veyroni.com.br/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://veyroni.com.br/"/>
   </url>
   <url>
-    <loc>https://veyronico.vercel.app/privacidade.html</loc>
+    <loc>https://veyroni.com.br/privacidade.html</loc>
     <lastmod>2026-10-07</lastmod>
   </url>
   <url>
-    <loc>https://veyronico.vercel.app/privacy.html</loc>
+    <loc>https://veyroni.com.br/privacy.html</loc>
     <lastmod>2026-10-07</lastmod>
   </url>
 </urlset>
