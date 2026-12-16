@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "veyronico.vercel.app" }],
+      "destination": "https://veyroni.com.br/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(favicon.*|apple-touch-icon.png|og-image.png)",
