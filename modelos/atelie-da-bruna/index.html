@@ -360,6 +360,67 @@ tbody tr:nth-child(even){background:var(--cor-papel)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{.topo,.menu-movel,.filtro,.calc,.mapa{display:none}}
 </style>
+<style id="formatacao">
+/* Formatação v2: quebras de linha equilibradas e menos espaço morto */
+:root{
+  --txt-xs:.9rem; --txt-sm:1.03rem; --txt-base:1.16rem; --txt-md:1.38rem;
+  --txt-lg:clamp(1.6rem,1.3rem + 1.1vw,2.1rem);
+  --txt-xl:clamp(2.4rem,1.7rem + 2.9vw,3.8rem);
+  --largura:84rem;
+}
+h1,h2,h3,.fatos strong,.look figcaption strong{text-wrap:balance}
+p,li,dd,blockquote,figcaption{text-wrap:pretty}
+.secao{padding-block:clamp(3.5rem,2.4rem + 4vw,6.5rem)}
+.cabeca{max-width:none}
+.cabeca h2{max-width:20ch}
+.cabeca p{max-width:40rem}
+/* topo */
+.hero{padding-block:var(--esp-6) clamp(3rem,2rem + 3vw,5rem)}
+.hero h1{font-size:clamp(2.8rem,1.5rem + 4.2vw,5.2rem);line-height:1.02;max-width:16ch}
+.hero__nota{margin-top:var(--esp-2)}
+.hero__apoio{max-width:34rem}
+@media (min-width:60rem){
+  .hero__grade{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--esp-8);align-items:center}
+  .hero__texto{padding-bottom:0}
+  .hero .midia{aspect-ratio:4/5;max-height:min(78vh,720px)}
+}
+.fatos{padding-top:0;margin-top:clamp(3rem,2rem + 3vw,5rem);gap:var(--esp-6)}
+.fatos li{gap:var(--esp-2);padding-top:var(--esp-5)}
+.fatos strong{font-size:clamp(1.25rem,1.1rem + .5vw,1.55rem)}
+.fatos span{font-size:var(--txt-base);line-height:1.5}
+/* coleção: cabeçalho à esquerda, filtro e atalhos à direita */
+@media (min-width:60rem){
+  .colecao__topo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--esp-8);row-gap:var(--esp-4);align-items:end}
+  .colecao__topo .cabeca{grid-column:1;grid-row:1 / span 2}
+  .colecao__topo .filtro{grid-column:2;grid-row:1;justify-content:flex-end}
+  .colecao__topo .colecao__apoio{grid-column:2;grid-row:2;justify-content:flex-end;text-align:right}
+}
+.colecao__apoio{display:flex;flex-wrap:wrap;gap:var(--esp-2) var(--esp-5)}
+.grade-pecas{row-gap:clamp(3rem,2rem + 2vw,4.5rem)}
+.peca__desc{font-size:var(--txt-base);line-height:1.55}
+/* lookbook: grade alinhada, sem degraus */
+@media (min-width:60rem){
+  .looks{align-items:stretch;gap:var(--esp-7) var(--esp-5);padding-top:var(--esp-7)}
+  .look:nth-child(3n+2){padding-top:0}
+  .look .midia{aspect-ratio:4/5}
+  .look figcaption{min-height:4.5rem}
+}
+/* ateliê: fotos maiores e presas na tela enquanto o texto passa */
+@media (min-width:60rem){
+  .atelie{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--esp-8);align-items:start}
+  .atelie__imagens{position:sticky;top:calc(var(--altura-header) + 2rem)}
+  .midia--atelie{aspect-ratio:4/5}
+}
+.corpo-texto p{font-size:var(--txt-base);line-height:1.65}
+.etapas li{font-size:var(--txt-base)}
+/* depoimentos e compra: respiro igual entre os blocos */
+.depoimentos{padding-top:var(--esp-6)}
+.depoimento blockquote p{text-wrap:balance}
+/* loja: foto e mapa com a mesma altura */
+@media (min-width:60rem){.loja{align-items:center}}
+.loja__midia .mapa iframe,.loja__foto .midia{aspect-ratio:4/5}
+</style>
+
 <!-- Dados estruturados: gerados a partir do CONFIG (o conteúdo abaixo é a versão pré-gerada) -->
 </head>
 <body>
@@ -1469,5 +1530,86 @@ ligarGeral();
 </script>
 
 <div class="veyroni-aviso-modelo" style="all:initial;display:block;box-sizing:border-box;width:100%;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#111;color:#cfc8bd;font:500 13px/1.5 system-ui,-apple-system,sans-serif;text-align:center;position:relative;z-index:1">Site modelo criado pela <a href="https://veyroni.com.br/" style="color:inherit;text-decoration:underline">Veyroni</a> · estabelecimento fictício: nomes, endereços e registros são ilustrativos</div>
+
+<style id="movimento">
+/* Movimento: só com JS e sem preferência por menos movimento (classe .mov no html) */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+.btn{transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,transform 160ms var(--ease-out)}
+.btn:active,.filtro button:active{transform:scale(.97)}
+.filtro button{transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,transform 160ms var(--ease-out)}
+.ponto{display:block;width:88px;height:2px;margin-top:2px;background:repeating-linear-gradient(90deg,var(--cor-vinho) 0 7px,transparent 7px 12px)}
+.secao--tinta .ponto{background:repeating-linear-gradient(90deg,var(--cor-tinta-clara) 0 7px,transparent 7px 12px)}
+.mov .ponto{clip-path:inset(0 100% 0 0);transition:clip-path 1100ms var(--ease-in-out) 250ms}
+.mov .visto .ponto,.mov .ponto.visto{clip-path:inset(0 0 0 0)}
+.mov .rv{opacity:0;transform:translateY(18px);transition:opacity 700ms var(--ease-out) var(--d,0ms),transform 700ms var(--ease-out) var(--d,0ms)}
+.mov .rv.visto{opacity:1;transform:none}
+.mov .rv-midia{clip-path:inset(0 0 100% 0);transition:clip-path 1000ms var(--ease-in-out) var(--d,0ms)}
+.mov .rv-midia.visto{clip-path:inset(0 0 0 0)}
+.mov .rv-midia img{transform:scale(1.08);transition:transform 1500ms var(--ease-out) var(--d,0ms)}
+.mov .rv-midia.visto img{transform:none}
+@media (hover:hover) and (pointer:fine){
+  .peca .midia img,.look .midia img{transition:transform 700ms var(--ease-out)}
+  .mov .rv-midia.visto img{transition:transform 700ms var(--ease-out)}
+  .peca:hover .midia img,.look:hover .midia img{transform:scale(1.035)}
+}
+/* topo */
+.mov .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.mov .hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:ab-sobe 900ms var(--ease-out) forwards;animation-delay:calc(120ms + var(--i) * 55ms)}
+.mov .hero__apoio,.mov .hero .acoes,.mov .hero__nota{opacity:0;transform:translateY(12px);animation:ab-surge 800ms var(--ease-out) forwards}
+.mov .hero__apoio{animation-delay:600ms}.mov .hero .acoes{animation-delay:700ms}.mov .hero__nota{animation-delay:800ms}
+.mov .hero .midia--hero{clip-path:inset(100% 0 0 0);animation:ab-revela 1300ms var(--ease-in-out) 150ms forwards}
+.mov .hero .midia--hero img{transform:scale(1.1);animation:ab-assenta 2000ms var(--ease-out) 150ms forwards}
+.mov .hero .ponto{transition-delay:1000ms}
+@keyframes ab-sobe{to{transform:none}}
+@keyframes ab-surge{to{opacity:1;transform:none}}
+@keyframes ab-revela{to{clip-path:inset(0 0 0 0)}}
+@keyframes ab-assenta{to{transform:none}}
+/* menu do celular */
+.mov .menu-movel[open] .menu-movel__painel{animation:ab-desce 220ms var(--ease-out)}
+@keyframes ab-desce{from{opacity:0;transform:translateY(-8px)}}
+/* resultado da calculadora */
+.mov .calc__resultado.novo>*{animation:ab-surge-r 320ms var(--ease-out) both}
+.mov .calc__resultado.novo>*:nth-child(2){animation-delay:60ms}.mov .calc__resultado.novo>*:nth-child(3){animation-delay:120ms}.mov .calc__resultado.novo>*:nth-child(4){animation-delay:180ms}
+@keyframes ab-surge-r{from{opacity:0;transform:translateY(8px)}}
+</style>
+<script>
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var d=document,$$=function(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))};
+  d.documentElement.classList.add("mov");
+  /* título do topo palavra por palavra */
+  var h1=d.querySelector(".hero h1");
+  if(h1){var i=0;h1.innerHTML=h1.textContent.trim().split(/\s+/).map(function(w){return '<span class="w"><span style="--i:'+(i++)+'">'+w.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span></span>'}).join(" ");
+    var p=d.createElement("span");p.className="ponto";p.setAttribute("aria-hidden","true");h1.insertAdjacentElement("afterend",p);setTimeout(function(){p.classList.add("visto")},60)}
+  /* fio de costura sob os títulos das seções */
+  $$("main .secao .cabeca h2").forEach(function(t){var p=d.createElement("span");p.className="ponto";p.setAttribute("aria-hidden","true");t.insertAdjacentElement("afterend",p)});
+  function marca(sel,passo,classe,max){$$(sel).forEach(function(el,k){el.classList.add(classe||"rv");el.style.setProperty("--d",((max?k%max:k)*(passo||0))+"ms")})}
+  marca(".hero .fatos li",80);$$(".hero .fatos li").forEach(function(li,k){li.style.setProperty("--d",(900+k*80)+"ms")});
+  marca("main .secao .cabeca",0);
+  marca(".peca",70,"rv",4);marca(".peca .midia",70,"rv-midia",4);
+  marca(".look",80,"rv",6);marca(".look .midia",80,"rv-midia",6);
+  marca(".corpo-texto p",80);marca(".etapas li",90);marca(".pilha h3",0);
+  marca(".atelie__imagens figure",90,"rv",4);marca(".midia--atelie",90,"rv-midia",4);
+  marca(".tabela-rolagem,.medidas .aviso,.medidas__como",80);
+  marca(".depoimento",100);
+  marca("#compra .container>*:not(.cabeca),#contato .container>*:not(.cabeca)",80);
+  marca(".colecao__apoio,.dica-rolar",0);
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("visto");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  $$(".rv,.rv-midia,.cabeca").forEach(function(el){if(!el.closest(".hero")&&!el.closest(".looks"))io.observe(el)});
+  /* lookbook rola para o lado: revela as seis quando a faixa entra na tela */
+  var looks=d.querySelector(".looks");
+  if(looks){var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){$$(".rv,.rv-midia",looks).forEach(function(el){el.classList.add("visto")});io2.disconnect()}},{rootMargin:"0px 0px -8% 0px"});io2.observe(looks)}
+  /* hero: a foto e os fatos entram junto com o título */
+  $$(".hero .rv").forEach(function(el){requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add("visto")})})});
+  /* filtro da coleção: as peças que ficam entram em sequência */
+  var f=d.getElementById("filtro");
+  if(f)f.addEventListener("click",function(e){if(!e.target.closest("button"))return;setTimeout(function(){
+    $$("#grade-pecas .peca").filter(function(p){return !p.hidden&&p.offsetParent!==null}).forEach(function(p,k){p.classList.add("visto");if(p.animate)p.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:260,delay:Math.min(k,7)*35,easing:"cubic-bezier(0.23,1,0.32,1)",fill:"backwards"})});
+  },0)});
+  /* calculadora: o resultado aparece em sequência */
+  var r=d.getElementById("calc-resultado");
+  if(r)new MutationObserver(function(){r.classList.remove("novo");void r.offsetWidth;r.classList.add("novo")}).observe(r,{childList:true});
+})();
+</script>
 </body>
 </html>
