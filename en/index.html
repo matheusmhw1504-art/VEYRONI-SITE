@@ -1,14 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4942TXW9F"></script>
+<!-- Google Analytics: só carrega depois do "Aceitar" (LGPD) -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-Y4942TXW9F');
+  (function () {
+    var ID = 'G-Y4942TXW9F', CHAVE = 'veyroni-cookies', ligado = false;
+    function ler() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
+    function gravar(v) { try { localStorage.setItem(CHAVE, v); } catch (e) {} }
+    function ligar() {
+      window['ga-disable-' + ID] = false;
+      if (ligado) return; ligado = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', ID);
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; document.head.appendChild(s);
+    }
+    function desligar() {
+      window['ga-disable-' + ID] = true;
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (n.indexOf('_ga') !== 0) return;
+        ['', ';domain=' + location.hostname, ';domain=.' + location.hostname].forEach(function (d) {
+          document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d;
+        });
+      });
+    }
+    if (ler() === 'sim') ligar();
+    document.addEventListener('DOMContentLoaded', function () {
+      var a = document.getElementById('cookies'); if (!a) return;
+      if (!ler()) a.hidden = false;
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-cookies]'); if (!b) return;
+        var v = b.getAttribute('data-cookies');
+        if (v === 'abrir') { a.hidden = false; a.querySelector('button').focus(); return; }
+        gravar(v); a.hidden = true; if (v === 'sim') ligar(); else desligar();
+      });
+    });
+  })();
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -607,6 +636,15 @@ button,.btn,.chip,.nav-toggle,.lang-switch,.faq-q{-webkit-user-select:none;user-
   .shot.s1,.cap-names b.s1{opacity:1 !important;animation:none !important}
   .shot.s2,.shot.s3,.cap-names b.s2,.cap-names b.s3,.bubble{display:none}
 }
+/* Aviso de cookies: recusar e aceitar com o mesmo peso */
+.cookies{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:70;max-width:560px;margin:0 auto;padding:16px 18px;border:1px solid var(--border);border-radius:20px;background:#151515;color:var(--body-text);font-size:14px;line-height:1.5;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.cookies[hidden]{display:none}
+.cookies p{margin:0 0 12px}
+.cookies a{color:var(--gold)}
+.cookies div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cookies button{min-height:44px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--cream);font:600 15px Manrope,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.cookies button:active{transform:scale(.97)}
+.link-cookies{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -884,9 +922,14 @@ button,.btn,.chip,.nav-toggle,.lang-switch,.faq-q{-webkit-user-select:none;user-
 <footer>
   <div class="footer-inner">
     <span class="footer-brand">VEYRONI</span>
-    <span>Studio in Jaraguá do Sul, Brazil · Serving small businesses in the US and Canada · WhatsApp +55 47 99641-9450 · <a href="/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="/privacy">Privacy</a></span>
+    <span>Studio in Jaraguá do Sul, Brazil · Serving small businesses in the US and Canada · WhatsApp +55 47 99641-9450 · <a href="/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="/privacy">Privacy</a> · <button type="button" class="link-cookies" data-cookies="abrir">Cookies</button></span>
   </div>
 </footer>
+
+<section class="cookies" id="cookies" aria-label="Cookie notice" hidden>
+  <p>We use Google Analytics cookies only to count visits. Your choice. <a href="/privacy">Learn more</a></p>
+  <div><button type="button" data-cookies="nao">Decline</button><button type="button" data-cookies="sim">Accept</button></div>
+</section>
 
 <div class="mobile-bar" id="mobile-bar">
   <span>Free quote, no strings attached</span>
